@@ -1,0 +1,2091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reset Charleston — Relax. Reset. Recover.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── DESIGN TOKENS ─────────────────────────────────────────── */
+    :root {
+      --forest:   #1C3A28;
+      --forest-dark: #0f2218;
+      --sage:     #4A7C59;
+      --mist:     #E8F0EB;
+      --cream:    #F5F0E8;
+      --charcoal: #1a1a1a;
+      --smoke:    #6b7b72;
+      --white:    #ffffff;
+      --gold:     #c9a96e;
+
+      --font-head: 'Raleway', sans-serif;
+      --font-body: 'Manrope', sans-serif;
+
+      --radius-btn: 35px;
+      --max-w: 1200px;
+      --nav-h: 80px;
+      --transition: 0.4s ease;
+    }
+
+    /* ─── RESET & BASE ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--charcoal);
+      color: var(--white);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ─── NAV ──────────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      height: var(--nav-h);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px;
+      transition: background var(--transition), backdrop-filter var(--transition);
+    }
+    nav.scrolled {
+      background: rgba(15, 34, 24, 0.95);
+      backdrop-filter: blur(12px);
+    }
+    .nav-logo {
+      font-family: var(--font-head);
+      font-size: 22px;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links {
+      display: flex; gap: 36px; list-style: none;
+    }
+    .nav-links a {
+      font-family: var(--font-head);
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mist);
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-family: var(--font-head);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 10px 24px;
+      border-radius: var(--radius-btn);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .nav-cta:hover {
+      background: var(--gold);
+      color: var(--charcoal);
+    }
+    .hamburger {
+      display: none;
+      flex-direction: column; gap: 5px; cursor: pointer; padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--white); border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    /* ─── MOBILE NAV ─────────────────────────────────────────── */
+    .mobile-menu {
+      display: none;
+      position: fixed; top: var(--nav-h); left: 0; right: 0; bottom: 0;
+      background: var(--forest-dark);
+      flex-direction: column; align-items: center; justify-content: center;
+      gap: 32px; z-index: 99;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: var(--font-head);
+      font-size: 22px;
+      font-weight: 300;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mist);
+    }
+    .mobile-menu .mobile-cta {
+      margin-top: 16px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 14px 40px;
+      border-radius: var(--radius-btn);
+      font-size: 14px;
+    }
+
+    /* ─── HERO ─────────────────────────────────────────────────── */
+    #hero {
+      position: relative;
+      height: 100vh; min-height: 680px;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(180deg, rgba(15,34,24,0.55) 0%, rgba(15,34,24,0.8) 100%),
+        url('https://images.unsplash.com/photo-1597193713938-1f4aca5beebb?w=1800&auto=format&fit=crop&q=80') center/cover no-repeat;
+      transform: scale(1.04);
+      animation: heroZoom 12s ease-out forwards;
+    }
+    @keyframes heroZoom {
+      from { transform: scale(1.04); }
+      to   { transform: scale(1.00); }
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 720px; padding: 0 24px;
+      animation: fadeUp 1.2s ease both;
+      animation-delay: 0.3s;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(32px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-eyebrow {
+      font-family: var(--font-head);
+      font-size: 11px; font-weight: 500;
+      letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 20px;
+    }
+    .hero-title {
+      font-family: var(--font-head);
+      font-size: clamp(42px, 7vw, 80px);
+      font-weight: 300;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+    .hero-tagline {
+      font-family: var(--font-body);
+      font-size: 16px; font-weight: 300;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--mist); margin-bottom: 40px;
+    }
+    .hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--charcoal);
+      font-family: var(--font-head);
+      font-size: 12px; font-weight: 600;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      padding: 14px 36px; border-radius: var(--radius-btn);
+      border: none; cursor: pointer;
+      transition: all var(--transition);
+    }
+    .btn-primary:hover { background: var(--white); }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      font-family: var(--font-head);
+      font-size: 12px; font-weight: 400;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      padding: 14px 36px; border-radius: var(--radius-btn);
+      border: 1px solid rgba(255,255,255,0.4);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .btn-outline:hover { border-color: var(--white); }
+    .hero-scroll {
+      position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      opacity: 0.5; animation: bounce 2s infinite;
+    }
+    .hero-scroll span {
+      font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--mist);
+    }
+    .hero-scroll-line {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, var(--mist), transparent);
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%        { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ─── SECTION WRAPPER ─────────────────────────────────────── */
+    section { padding: 100px 24px; }
+    .container { max-width: var(--max-w); margin: 0 auto; }
+    .section-label {
+      font-family: var(--font-head);
+      font-size: 10px; font-weight: 500;
+      letter-spacing: 0.35em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: var(--font-head);
+      font-size: clamp(30px, 4vw, 52px);
+      font-weight: 300; letter-spacing: -0.03em;
+      line-height: 1.1; margin-bottom: 20px;
+    }
+    .section-sub {
+      font-size: 16px; font-weight: 300;
+      color: var(--smoke); max-width: 560px; line-height: 1.75;
+    }
+
+    /* ─── INTRO STRIP ─────────────────────────────────────────── */
+    #intro {
+      background: var(--forest);
+      padding: 60px 24px;
+      text-align: center;
+    }
+    #intro p {
+      font-family: var(--font-head);
+      font-size: clamp(18px, 2.5vw, 26px);
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      color: var(--mist);
+      max-width: 800px; margin: 0 auto;
+      line-height: 1.6;
+    }
+    #intro p em { font-style: italic; color: var(--gold); }
+
+    /* ─── THE EXPERIENCE ──────────────────────────────────────── */
+    #experience {
+      background: var(--charcoal);
+    }
+    .experience-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      margin-top: 64px;
+      border: 1px solid rgba(255,255,255,0.07);
+    }
+    .exp-card {
+      padding: 56px 48px;
+      border: 1px solid rgba(255,255,255,0.07);
+      position: relative; overflow: hidden;
+      transition: background var(--transition);
+    }
+    .exp-card:hover { background: rgba(74,124,89,0.08); }
+    .exp-icon {
+      font-size: 36px; margin-bottom: 20px;
+    }
+    .exp-card h3 {
+      font-family: var(--font-head);
+      font-size: 20px; font-weight: 400;
+      letter-spacing: 0.04em; margin-bottom: 12px;
+      color: var(--white);
+    }
+    .exp-card p {
+      font-size: 15px; font-weight: 300;
+      color: var(--smoke); line-height: 1.7;
+    }
+    .exp-card .exp-temp {
+      position: absolute; top: 32px; right: 32px;
+      font-family: var(--font-head);
+      font-size: 11px; letter-spacing: 0.2em;
+      color: var(--gold); opacity: 0.7;
+    }
+
+    /* ─── OUTDOOR SECTION ─────────────────────────────────────── */
+    #outdoor {
+      background: var(--forest-dark);
+    }
+    .outdoor-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center;
+      margin-top: 0;
+    }
+    .outdoor-img {
+      border-radius: 4px; overflow: hidden;
+      position: relative;
+    }
+    .outdoor-img-inner {
+      width: 100%; height: 520px;
+      background: url('https://images.unsplash.com/photo-1545558014-8692077e9b5c?w=900&auto=format&fit=crop&q=80') center/cover no-repeat;
+      border-radius: 4px;
+      transition: transform 0.6s ease;
+    }
+    .outdoor-img:hover .outdoor-img-inner { transform: scale(1.02); }
+    .outdoor-text .section-sub { color: rgba(232,240,235,0.65); }
+    .outdoor-features {
+      margin-top: 40px;
+      display: flex; flex-direction: column; gap: 20px;
+    }
+    .outdoor-feat {
+      display: flex; gap: 16px; align-items: flex-start;
+    }
+    .outdoor-feat-icon {
+      width: 36px; height: 36px; flex-shrink: 0;
+      background: rgba(74,124,89,0.15);
+      border: 1px solid rgba(74,124,89,0.3);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+    }
+    .outdoor-feat-text h4 {
+      font-family: var(--font-head);
+      font-size: 14px; font-weight: 500;
+      letter-spacing: 0.06em; color: var(--mist);
+      margin-bottom: 4px;
+    }
+    .outdoor-feat-text p {
+      font-size: 13px; font-weight: 300;
+      color: rgba(232,240,235,0.5); line-height: 1.6;
+    }
+
+    /* ─── MEMBERSHIP ──────────────────────────────────────────── */
+    #membership {
+      background: var(--charcoal);
+    }
+    .membership-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: rgba(255,255,255,0.06);
+      margin-top: 60px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .mem-card {
+      background: var(--charcoal);
+      padding: 44px 32px;
+      display: flex; flex-direction: column;
+      transition: background var(--transition);
+      position: relative;
+    }
+    .mem-card:hover { background: #1f1f1f; }
+    .mem-card.featured {
+      background: var(--forest);
+    }
+    .mem-card.featured:hover { background: #1e4030; }
+    .mem-badge {
+      position: absolute; top: 20px; right: 20px;
+      background: var(--gold); color: var(--charcoal);
+      font-family: var(--font-head);
+      font-size: 9px; font-weight: 600;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 20px;
+    }
+    .mem-tier {
+      font-family: var(--font-head);
+      font-size: 10px; font-weight: 500;
+      letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 12px;
+    }
+    .mem-name {
+      font-family: var(--font-head);
+      font-size: 22px; font-weight: 300;
+      letter-spacing: -0.01em;
+      color: var(--white); margin-bottom: 8px;
+    }
+    .mem-price {
+      font-family: var(--font-head);
+      font-size: 38px; font-weight: 300;
+      color: var(--white); margin-bottom: 4px;
+      letter-spacing: -0.03em;
+    }
+    .mem-price sup { font-size: 18px; vertical-align: super; }
+    .mem-period {
+      font-size: 12px; font-weight: 300;
+      color: var(--smoke); margin-bottom: 28px;
+    }
+    .mem-divider {
+      width: 32px; height: 1px;
+      background: rgba(255,255,255,0.15);
+      margin-bottom: 24px;
+    }
+    .mem-features {
+      list-style: none; flex: 1;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .mem-features li {
+      font-size: 13px; font-weight: 300;
+      color: rgba(232,240,235,0.75);
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .mem-features li::before {
+      content: '—'; color: var(--gold); flex-shrink: 0;
+    }
+    .mem-btn {
+      margin-top: 32px;
+      display: block; text-align: center;
+      padding: 12px 24px; border-radius: var(--radius-btn);
+      font-family: var(--font-head);
+      font-size: 11px; font-weight: 500;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      cursor: pointer; transition: all var(--transition);
+    }
+    .mem-btn-outline {
+      border: 1px solid rgba(255,255,255,0.25); color: var(--white);
+    }
+    .mem-btn-outline:hover { border-color: var(--white); }
+    .mem-btn-solid {
+      background: var(--gold); color: var(--charcoal); border: none;
+    }
+    .mem-btn-solid:hover { background: var(--white); }
+
+    /* ─── HOW IT WORKS ────────────────────────────────────────── */
+    #how {
+      background: var(--forest);
+      text-align: center;
+    }
+    .how-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+      margin-top: 64px;
+    }
+    .how-step { }
+    .how-num {
+      font-family: var(--font-head);
+      font-size: 48px; font-weight: 300;
+      color: rgba(232,240,235,0.15);
+      letter-spacing: -0.04em;
+      margin-bottom: 12px;
+    }
+    .how-step h3 {
+      font-family: var(--font-head);
+      font-size: 16px; font-weight: 400;
+      letter-spacing: 0.06em; color: var(--mist);
+      margin-bottom: 10px;
+    }
+    .how-step p {
+      font-size: 13px; font-weight: 300;
+      color: rgba(232,240,235,0.55); line-height: 1.7;
+    }
+
+    /* ─── BOOKING / SESSION ──────────────────────────────────── */
+    #booking {
+      background: var(--charcoal);
+    }
+    .booking-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center;
+    }
+    .booking-ui {
+      background: #111;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .booking-ui-header {
+      background: var(--forest);
+      padding: 20px 28px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .booking-ui-header span {
+      font-family: var(--font-head);
+      font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--mist);
+    }
+    .booking-ui-body { padding: 28px; }
+    .cal-grid {
+      display: grid; grid-template-columns: repeat(7, 1fr);
+      gap: 4px; margin-bottom: 20px;
+    }
+    .cal-label {
+      font-size: 10px; text-align: center;
+      color: var(--smoke); padding: 6px 0;
+      font-family: var(--font-head); letter-spacing: 0.08em;
+    }
+    .cal-day {
+      width: 100%; aspect-ratio: 1;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 300;
+      color: rgba(255,255,255,0.5);
+      border-radius: 50%; cursor: pointer;
+      transition: background var(--transition);
+    }
+    .cal-day:hover { background: rgba(74,124,89,0.3); color: var(--white); }
+    .cal-day.selected { background: var(--sage); color: var(--white); }
+    .cal-day.today { color: var(--gold); }
+    .cal-day.empty { cursor: default; }
+    .time-slots {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 8px; margin-bottom: 20px;
+    }
+    .time-slot {
+      padding: 10px; text-align: center;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 6px; font-size: 12px;
+      color: var(--smoke); cursor: pointer;
+      transition: all var(--transition);
+    }
+    .time-slot:hover, .time-slot.selected {
+      border-color: var(--sage); color: var(--mist);
+      background: rgba(74,124,89,0.15);
+    }
+    .time-slot.full { opacity: 0.3; cursor: not-allowed; }
+    .booking-cta-wrap { text-align: center; }
+
+    /* ─── ACCOUNT / PORTAL ────────────────────────────────────── */
+    #account {
+      background: var(--forest-dark);
+    }
+    .account-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 80px; align-items: start;
+    }
+    .account-ui {
+      background: #0e1e15;
+      border: 1px solid rgba(74,124,89,0.2);
+      border-radius: 8px; overflow: hidden;
+    }
+    .account-sidebar {
+      background: var(--forest);
+      padding: 28px 0;
+    }
+    .account-sidebar-inner {
+      display: flex; flex-direction: column;
+    }
+    .account-avatar {
+      display: flex; align-items: center; gap: 12px;
+      padding: 0 24px 24px; border-bottom: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 12px;
+    }
+    .avatar-circle {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--sage); display: flex; align-items: center;
+      justify-content: center; font-family: var(--font-head);
+      font-size: 14px; font-weight: 500; color: var(--white);
+    }
+    .avatar-info span {
+      display: block; font-size: 13px; font-weight: 400; color: var(--mist);
+    }
+    .avatar-info small {
+      font-size: 11px; color: var(--gold); letter-spacing: 0.1em;
+    }
+    .account-nav-item {
+      padding: 12px 24px;
+      font-family: var(--font-head); font-size: 12px;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: rgba(232,240,235,0.6); cursor: pointer;
+      transition: all var(--transition);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .account-nav-item:hover, .account-nav-item.active {
+      color: var(--white); background: rgba(255,255,255,0.05);
+      padding-left: 28px;
+    }
+    .account-main { padding: 28px; }
+    .account-stat-row {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 12px; margin-bottom: 24px;
+    }
+    .account-stat {
+      background: rgba(255,255,255,0.04);
+      border-radius: 6px; padding: 16px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .account-stat-val {
+      font-family: var(--font-head);
+      font-size: 24px; font-weight: 300;
+      color: var(--white); margin-bottom: 4px;
+    }
+    .account-stat-label {
+      font-size: 10px; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--smoke);
+    }
+    .account-upcoming {
+      margin-bottom: 20px;
+    }
+    .account-section-title {
+      font-family: var(--font-head); font-size: 10px;
+      letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 12px;
+    }
+    .booking-row {
+      display: flex; align-items: center;
+      padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+      gap: 12px;
+    }
+    .booking-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--sage); flex-shrink: 0;
+    }
+    .booking-row-text { flex: 1; }
+    .booking-row-text strong {
+      display: block; font-size: 13px; font-weight: 400;
+      color: var(--mist);
+    }
+    .booking-row-text span { font-size: 11px; color: var(--smoke); }
+    .booking-row-action {
+      font-size: 11px; color: rgba(232,240,235,0.4);
+      cursor: pointer; transition: color var(--transition);
+    }
+    .booking-row-action:hover { color: var(--gold); }
+
+    /* Manager dashboard tab */
+    .manager-view { display: none; }
+    .manager-view.active { display: block; }
+
+    /* ─── MANAGER PANEL ───────────────────────────────────────── */
+    .mgr-tabs {
+      display: flex; gap: 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 20px;
+    }
+    .mgr-tab {
+      padding: 10px 20px;
+      font-family: var(--font-head); font-size: 11px;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--smoke); cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all var(--transition);
+    }
+    .mgr-tab.active, .mgr-tab:hover { color: var(--gold); border-bottom-color: var(--gold); }
+    .mgr-metric-row {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 10px; margin-bottom: 20px;
+    }
+    .mgr-metric {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 6px; padding: 14px 12px;
+    }
+    .mgr-metric-val {
+      font-family: var(--font-head); font-size: 22px;
+      font-weight: 300; color: var(--white); margin-bottom: 2px;
+    }
+    .mgr-metric-label {
+      font-size: 9px; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--smoke);
+    }
+    .mgr-table {
+      width: 100%; border-collapse: collapse;
+    }
+    .mgr-table th {
+      font-family: var(--font-head); font-size: 9px;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--smoke); text-align: left;
+      padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .mgr-table td {
+      font-size: 12px; color: var(--mist);
+      padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .mgr-badge {
+      display: inline-block;
+      padding: 2px 8px; border-radius: 20px; font-size: 9px;
+      letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .badge-active { background: rgba(74,124,89,0.2); color: #7ec9a0; }
+    .badge-trial  { background: rgba(201,169,110,0.2); color: var(--gold); }
+    .badge-lapsed { background: rgba(255,100,100,0.1); color: #ff9090; }
+
+    /* ─── GALLERY ─────────────────────────────────────────────── */
+    #gallery {
+      background: var(--charcoal);
+      padding: 0;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(2, 240px);
+      gap: 2px;
+    }
+    .gal-item {
+      overflow: hidden; cursor: pointer;
+      background: var(--forest);
+      transition: opacity var(--transition);
+    }
+    .gal-item:hover { opacity: 0.85; }
+    .gal-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+    .gal-img {
+      width: 100%; height: 100%;
+      object-fit: cover; transition: transform 0.6s ease;
+    }
+    .gal-item:hover .gal-img { transform: scale(1.04); }
+    .gal-placeholder {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 40px; opacity: 0.2;
+    }
+
+    /* ─── TESTIMONIALS ───────────────────────────────────────── */
+    #testimonials {
+      background: var(--forest);
+      text-align: center;
+    }
+    .testi-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 32px; margin-top: 60px;
+    }
+    .testi-card {
+      padding: 40px 32px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 4px; text-align: left;
+    }
+    .testi-quote {
+      font-family: var(--font-head);
+      font-size: 32px; color: var(--gold); opacity: 0.4;
+      line-height: 1; margin-bottom: 12px;
+    }
+    .testi-text {
+      font-size: 15px; font-weight: 300;
+      color: var(--mist); line-height: 1.75;
+      margin-bottom: 24px;
+    }
+    .testi-author {
+      font-family: var(--font-head);
+      font-size: 11px; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--gold);
+    }
+    .testi-stars { color: var(--gold); font-size: 12px; margin-bottom: 4px; }
+
+    /* ─── LOCATION ───────────────────────────────────────────── */
+    #location {
+      background: var(--charcoal);
+    }
+    .location-split {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center;
+    }
+    .map-placeholder {
+      height: 420px;
+      background: linear-gradient(135deg, #0f2218 0%, #1C3A28 100%);
+      border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(74,124,89,0.2);
+      flex-direction: column; gap: 16px;
+    }
+    .map-placeholder span { font-size: 48px; opacity: 0.4; }
+    .map-placeholder p {
+      font-family: var(--font-head); font-size: 12px;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--smoke);
+    }
+    .location-info { }
+    .location-detail {
+      display: flex; gap: 16px; align-items: flex-start;
+      margin-bottom: 24px;
+    }
+    .location-detail-icon {
+      font-size: 20px; flex-shrink: 0; margin-top: 2px;
+    }
+    .location-detail h4 {
+      font-family: var(--font-head); font-size: 13px;
+      font-weight: 500; letter-spacing: 0.08em;
+      color: var(--mist); margin-bottom: 4px;
+    }
+    .location-detail p {
+      font-size: 13px; font-weight: 300;
+      color: var(--smoke); line-height: 1.6;
+    }
+
+    /* ─── CTA BANNER ─────────────────────────────────────────── */
+    #cta-banner {
+      padding: 120px 24px;
+      background:
+        linear-gradient(180deg, rgba(15,34,24,0.88) 0%, rgba(15,34,24,0.96) 100%),
+        url('https://images.unsplash.com/photo-1604328694516-af9e40cb3cb4?w=1400&auto=format&fit=crop&q=80') center/cover no-repeat;
+      text-align: center;
+    }
+    #cta-banner h2 {
+      font-family: var(--font-head);
+      font-size: clamp(32px, 5vw, 60px);
+      font-weight: 300; letter-spacing: -0.03em;
+      color: var(--white); margin-bottom: 16px;
+    }
+    #cta-banner p {
+      font-size: 16px; font-weight: 300;
+      color: var(--mist); margin-bottom: 40px;
+      max-width: 480px; margin-left: auto; margin-right: auto;
+    }
+
+    /* ─── FOOTER ─────────────────────────────────────────────── */
+    footer {
+      background: #0a0a0a;
+      padding: 80px 24px 40px;
+    }
+    .footer-inner {
+      max-width: var(--max-w); margin: 0 auto;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 60px; padding-bottom: 60px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .footer-brand h3 {
+      font-family: var(--font-head);
+      font-size: 18px; font-weight: 400;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--white); margin-bottom: 16px;
+    }
+    .footer-brand h3 span { color: var(--gold); }
+    .footer-brand p {
+      font-size: 13px; font-weight: 300;
+      color: var(--smoke); line-height: 1.75;
+      max-width: 280px; margin-bottom: 24px;
+    }
+    .footer-social {
+      display: flex; gap: 12px;
+    }
+    .social-btn {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; cursor: pointer; transition: all var(--transition);
+    }
+    .social-btn:hover { border-color: var(--gold); }
+    .footer-col h4 {
+      font-family: var(--font-head); font-size: 10px;
+      font-weight: 500; letter-spacing: 0.3em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 20px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a {
+      font-size: 13px; font-weight: 300; color: var(--smoke);
+      transition: color var(--transition);
+    }
+    .footer-col ul li a:hover { color: var(--mist); }
+    .footer-bottom {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 32px;
+    }
+    .footer-bottom p {
+      font-size: 12px; color: rgba(255,255,255,0.2);
+      font-weight: 300;
+    }
+    .footer-bottom-links {
+      display: flex; gap: 24px;
+    }
+    .footer-bottom-links a {
+      font-size: 12px; color: rgba(255,255,255,0.2);
+      transition: color var(--transition);
+    }
+    .footer-bottom-links a:hover { color: var(--smoke); }
+
+    /* ─── MODAL ──────────────────────────────────────────────── */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(0,0,0,0.85); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center;
+      padding: 24px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: #0e1e15;
+      border: 1px solid rgba(74,124,89,0.25);
+      border-radius: 8px; width: 100%; max-width: 480px;
+      padding: 48px; position: relative;
+    }
+    .modal-close {
+      position: absolute; top: 20px; right: 20px;
+      font-size: 20px; cursor: pointer; color: var(--smoke);
+      transition: color var(--transition);
+    }
+    .modal-close:hover { color: var(--white); }
+    .modal h3 {
+      font-family: var(--font-head); font-size: 24px; font-weight: 300;
+      letter-spacing: -0.02em; color: var(--white); margin-bottom: 8px;
+    }
+    .modal p { font-size: 13px; color: var(--smoke); margin-bottom: 28px; }
+    .modal-tabs {
+      display: flex; margin-bottom: 28px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .modal-tab {
+      padding: 8px 20px; font-family: var(--font-head);
+      font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--smoke); cursor: pointer;
+      border-bottom: 2px solid transparent; transition: all var(--transition);
+    }
+    .modal-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+    .form-field { margin-bottom: 16px; }
+    .form-field label {
+      display: block; font-size: 10px;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--smoke); margin-bottom: 8px;
+      font-family: var(--font-head);
+    }
+    .form-field input, .form-field select {
+      width: 100%; background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 6px; padding: 12px 16px;
+      color: var(--white); font-family: var(--font-body);
+      font-size: 14px; font-weight: 300;
+      outline: none; transition: border-color var(--transition);
+    }
+    .form-field input:focus, .form-field select:focus {
+      border-color: var(--sage);
+    }
+    .form-field input::placeholder { color: var(--smoke); }
+    .form-submit {
+      width: 100%; background: var(--gold); color: var(--charcoal);
+      border: none; border-radius: var(--radius-btn);
+      padding: 14px; font-family: var(--font-head);
+      font-size: 12px; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; cursor: pointer;
+      transition: all var(--transition); margin-top: 8px;
+    }
+    .form-submit:hover { background: var(--white); }
+    .form-alt {
+      text-align: center; margin-top: 16px;
+      font-size: 12px; color: var(--smoke);
+    }
+    .form-alt a { color: var(--gold); cursor: pointer; }
+
+    /* ─── SCROLL ANIMATIONS ──────────────────────────────────── */
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1; transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      nav { padding: 0 24px; }
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+
+      .experience-grid { grid-template-columns: 1fr; }
+      .outdoor-split   { grid-template-columns: 1fr; }
+      .outdoor-img-inner { height: 300px; }
+      .membership-grid { grid-template-columns: 1fr 1fr; }
+      .how-steps       { grid-template-columns: 1fr 1fr; }
+      .booking-wrap    { grid-template-columns: 1fr; }
+      .account-wrap    { grid-template-columns: 1fr; }
+      .testi-grid      { grid-template-columns: 1fr; }
+      .gallery-grid    { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .gal-item:nth-child(1) { grid-column: span 2; height: 240px; }
+      .location-split  { grid-template-columns: 1fr; }
+      .footer-top      { grid-template-columns: 1fr 1fr; gap: 40px; }
+      .footer-bottom   { flex-direction: column; gap: 16px; text-align: center; }
+      .mgr-metric-row  { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      section { padding: 70px 20px; }
+      .membership-grid { grid-template-columns: 1fr; }
+      .how-steps       { grid-template-columns: 1fr; }
+      .footer-top      { grid-template-columns: 1fr; }
+      .account-stat-row { grid-template-columns: 1fr 1fr; }
+      .mgr-metric-row  { grid-template-columns: 1fr 1fr; }
+      .time-slots      { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAV ─────────────────────────────────────────────────── -->
+<nav id="main-nav">
+  <div class="nav-logo">Re<span>set</span></div>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#membership">Memberships</a></li>
+    <li><a href="#booking">Book</a></li>
+    <li><a href="#location">Visit</a></li>
+  </ul>
+  <button class="nav-cta" onclick="openModal('signup')">Join Reset</button>
+  <div class="hamburger" id="hamburger" onclick="toggleMobile()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#experience" onclick="toggleMobile()">Experience</a>
+  <a href="#membership" onclick="toggleMobile()">Memberships</a>
+  <a href="#booking" onclick="toggleMobile()">Book a Session</a>
+  <a href="#location" onclick="toggleMobile()">Visit Us</a>
+  <a href="#account" onclick="toggleMobile()">My Account</a>
+  <a class="mobile-cta" onclick="openModal('signup'); toggleMobile()">Join Reset</a>
+</div>
+
+<!-- ─── HERO ─────────────────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Charleston, South Carolina</div>
+    <h1 class="hero-title">Reset</h1>
+    <p class="hero-tagline">Relax &nbsp;·&nbsp; Reset &nbsp;·&nbsp; Recover</p>
+    <p style="font-size:15px;font-weight:300;color:rgba(232,240,235,0.7);margin-bottom:32px;letter-spacing:0.04em">Outdoor sauna &amp; cold plunge contrast therapy — Charleston, SC</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book a Session</button>
+      <button class="btn-outline" onclick="openModal('signup')">Become a Member</button>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="hero-scroll-line"></div>
+  </div>
+</section>
+
+<!-- ─── INTRO ─────────────────────────────────────────────────── -->
+<div id="intro">
+  <p>An <em>outdoor contrast therapy</em> sanctuary in the heart of Charleston. Step outside, slow down, and let the ancient practice of heat and cold restore what modern life takes away.</p>
+</div>
+
+<!-- ─── THE EXPERIENCE ─────────────────────────────────────────── -->
+<section id="experience">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">The Experience</div>
+      <h2 class="section-title">Two forces.<br>One transformation.</h2>
+      <p class="section-sub">Alternating between intense heat and cold is one of the oldest healing rituals on earth. We've built a space in Charleston where you can practice it outdoors, under open sky.</p>
+    </div>
+    <div class="experience-grid">
+      <div class="exp-card reveal reveal-delay-1">
+        <div class="exp-temp">170–190°F</div>
+        <div class="exp-icon">🪵</div>
+        <h3>Voyageur Mobile Sauna</h3>
+        <p>A large, wood-fired cedar sauna on a custom trailer. Traditional Finnish heat ritual — birch wood, dry convective warmth, and the kind of sweat that actually works. No chemicals. No timers. Just fire and cedar.</p>
+      </div>
+      <div class="exp-card reveal reveal-delay-2">
+        <div class="exp-temp">38–50°F</div>
+        <div class="exp-icon">🧊</div>
+        <h3>Cold Plunge Deck</h3>
+        <p>Three plunge pools built into an outdoor deck — BlueCube and Cold Tube units with precise temperature control. Reduce inflammation, flood your system with dopamine, and emerge sharper than when you arrived.</p>
+      </div>
+      <div class="exp-card reveal reveal-delay-3">
+        <div class="exp-icon">🌿</div>
+        <h3>Open-Air Rest</h3>
+        <p>Between rounds, exhale. Lounge space, outdoor seating, and the sky above. The contrast protocol works best when you honor the rest phase. No rush. No agenda. Just Charleston air and recovery.</p>
+      </div>
+      <div class="exp-card reveal reveal-delay-4">
+        <div class="exp-icon">🔁</div>
+        <h3>The Protocol</h3>
+        <p>Three rounds of heat-to-cold contrast. Each session is 90 minutes. Arrive early, stay as long as you need. Our hosts guide first-timers through the sequence so you get the most out of every visit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── OUTDOOR / CONCEPT ─────────────────────────────────────── -->
+<section id="outdoor">
+  <div class="container">
+    <div class="outdoor-split">
+      <div class="outdoor-img reveal">
+        <div class="outdoor-img-inner"></div>
+      </div>
+      <div class="outdoor-text reveal reveal-delay-2">
+        <div class="section-label">The Space</div>
+        <h2 class="section-title">Built outside.<br>On purpose.</h2>
+        <p class="section-sub">Inspired by The Portal in Boulder and the Nordic tradition of outdoor bathing, Reset is designed to be open to the sky. No drop ceilings. No fluorescent lights. Just wood, water, and air.</p>
+        <div class="outdoor-features">
+          <div class="outdoor-feat">
+            <div class="outdoor-feat-icon">🌲</div>
+            <div class="outdoor-feat-text">
+              <h4>Voyageur Mobile Sauna</h4>
+              <p>A massive wood-fired cedar trailer sauna — the same format used across the great North American wilderness. Authentic heat. Real wood. Completely off-grid capable.</p>
+            </div>
+          </div>
+          <div class="outdoor-feat">
+            <div class="outdoor-feat-icon">❄️</div>
+            <div class="outdoor-feat-text">
+              <h4>Three Outdoor Plunge Pools</h4>
+              <p>BlueCube and Cold Tube plunges on a purpose-built deck. Chilled, filtered, and ready year-round — because contrast therapy is even better when the air is crisp.</p>
+            </div>
+          </div>
+          <div class="outdoor-feat">
+            <div class="outdoor-feat-icon">☀️</div>
+            <div class="outdoor-feat-text">
+              <h4>Charleston's Open Sky</h4>
+              <p>Rest outdoors between rounds. Salt air. Spanish moss. The low-country light that makes Charleston unlike anywhere else in the country.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── HOW IT WORKS ─────────────────────────────────────────── -->
+<section id="how">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">How It Works</div>
+      <h2 class="section-title">Simple. Intentional. Powerful.</h2>
+    </div>
+    <div class="how-steps">
+      <div class="how-step reveal reveal-delay-1">
+        <div class="how-num">01</div>
+        <h3>Book Your Session</h3>
+        <p>Reserve online or walk in as a member. Sessions are 90 minutes. Towels and cold water provided. <em style="color:var(--gold);font-style:normal">First time? Our hosts will guide you through everything.</em></p>
+      </div>
+      <div class="how-step reveal reveal-delay-2">
+        <div class="how-num">02</div>
+        <h3>Enter the Heat</h3>
+        <p>Begin in the Voyageur sauna. 15–20 minutes of wood-fired cedar warmth. Let your body open up.</p>
+      </div>
+      <div class="how-step reveal reveal-delay-3">
+        <div class="how-num">03</div>
+        <h3>Take the Cold</h3>
+        <p>Step into one of three cold plunge pools on the outdoor deck. 2–3 minutes. Breathe through it.</p>
+      </div>
+      <div class="how-step reveal reveal-delay-4">
+        <div class="how-num">04</div>
+        <h3>Rest & Repeat</h3>
+        <p>Rest outdoors between rounds. Repeat 3 cycles. Leave feeling clear, calm, and completely reset.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MEMBERSHIP ─────────────────────────────────────────────── -->
+<section id="membership">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Memberships</div>
+      <h2 class="section-title">Choose your rhythm.</h2>
+      <p class="section-sub">All memberships include unlimited guest privileges during off-peak hours, priority booking, and founding member pricing locked in for life.</p>
+    </div>
+    <div class="membership-grid reveal">
+      <div class="mem-card">
+        <div class="mem-tier">Try It First</div>
+        <div class="mem-name">Drop-In</div>
+        <div class="mem-price"><sup>$</sup>35</div>
+        <div class="mem-period">per visit</div>
+        <div class="mem-divider"></div>
+        <ul class="mem-features">
+          <li>90-minute session</li>
+          <li>Sauna + 3 plunge pools</li>
+          <li>Towel included</li>
+          <li>Book up to 24hrs in advance</li>
+        </ul>
+        <button class="mem-btn mem-btn-outline" onclick="openModal('book')">Book Now</button>
+      </div>
+      <div class="mem-card">
+        <div class="mem-tier">Membership</div>
+        <div class="mem-name">Refresh</div>
+        <div class="mem-price"><sup>$</sup>89</div>
+        <div class="mem-period">per month</div>
+        <div class="mem-divider"></div>
+        <ul class="mem-features">
+          <li>4 sessions / month</li>
+          <li>Priority booking (48hrs)</li>
+          <li>10% retail discount</li>
+          <li>Guest pass 1x/month</li>
+        </ul>
+        <button class="mem-btn mem-btn-outline" onclick="openModal('signup')">Join</button>
+      </div>
+      <div class="mem-card featured">
+        <div class="mem-badge">Most Popular</div>
+        <div class="mem-tier">Membership</div>
+        <div class="mem-name">Reset</div>
+        <div class="mem-price"><sup>$</sup>145</div>
+        <div class="mem-period">per month</div>
+        <div class="mem-divider"></div>
+        <ul class="mem-features">
+          <li>Unlimited sessions</li>
+          <li>Priority booking (72hrs)</li>
+          <li>15% retail discount</li>
+          <li>2 guest passes/month</li>
+          <li>Founding member pricing locked</li>
+        </ul>
+        <button class="mem-btn mem-btn-solid" onclick="openModal('signup')">Join Reset</button>
+      </div>
+      <div class="mem-card">
+        <div class="mem-tier">Membership</div>
+        <div class="mem-name">Ritual</div>
+        <div class="mem-price"><sup>$</sup>220</div>
+        <div class="mem-period">per month</div>
+        <div class="mem-divider"></div>
+        <ul class="mem-features">
+          <li>Unlimited sessions</li>
+          <li>First-priority booking</li>
+          <li>20% retail discount</li>
+          <li>4 guest passes/month</li>
+          <li>Private rental 1hr/month</li>
+          <li>Access to events & workshops</li>
+        </ul>
+        <button class="mem-btn mem-btn-outline" onclick="openModal('signup')">Join</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── BOOKING UI ─────────────────────────────────────────────── -->
+<section id="booking">
+  <div class="container">
+    <div class="booking-wrap">
+      <div class="reveal">
+        <div class="section-label">Book a Session</div>
+        <h2 class="section-title">Pick your moment.</h2>
+        <p class="section-sub" style="margin-bottom:32px">Members book up to 72 hours in advance. Drop-ins welcome based on availability. Sessions run every 90 minutes from 6am–9pm, seven days a week.</p>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;align-items:center;gap:12px;font-size:13px;color:var(--smoke)">
+            <span style="color:var(--sage)">●</span> Available
+            <span style="color:var(--gold);margin-left:12px">●</span> Filling up
+            <span style="color:rgba(255,255,255,0.2);margin-left:12px">●</span> Full
+          </div>
+        </div>
+      </div>
+      <div class="booking-ui reveal reveal-delay-2">
+        <div class="booking-ui-header">
+          <span>April 2026</span>
+          <span style="cursor:pointer;color:var(--gold)">View Week ›</span>
+        </div>
+        <div class="booking-ui-body">
+          <div class="cal-grid">
+            <div class="cal-label">S</div><div class="cal-label">M</div><div class="cal-label">T</div><div class="cal-label">W</div><div class="cal-label">T</div><div class="cal-label">F</div><div class="cal-label">S</div>
+            <div class="cal-day empty"></div><div class="cal-day empty"></div><div class="cal-day">1</div><div class="cal-day">2</div><div class="cal-day">3</div><div class="cal-day today">4</div><div class="cal-day">5</div>
+            <div class="cal-day">6</div><div class="cal-day">7</div><div class="cal-day">8</div><div class="cal-day">9</div><div class="cal-day">10</div><div class="cal-day">11</div><div class="cal-day selected">12</div>
+            <div class="cal-day">13</div><div class="cal-day">14</div><div class="cal-day">15</div><div class="cal-day">16</div><div class="cal-day">17</div><div class="cal-day">18</div><div class="cal-day">19</div>
+            <div class="cal-day">20</div><div class="cal-day">21</div><div class="cal-day">22</div><div class="cal-day">23</div><div class="cal-day">24</div><div class="cal-day">25</div><div class="cal-day">26</div>
+            <div class="cal-day">27</div><div class="cal-day">28</div><div class="cal-day">29</div><div class="cal-day">30</div>
+          </div>
+          <div class="time-slots">
+            <div class="time-slot">6:00 AM</div>
+            <div class="time-slot">7:30 AM</div>
+            <div class="time-slot full">9:00 AM</div>
+            <div class="time-slot selected">10:30 AM</div>
+            <div class="time-slot">12:00 PM</div>
+            <div class="time-slot full">1:30 PM</div>
+            <div class="time-slot">3:00 PM</div>
+            <div class="time-slot">4:30 PM</div>
+            <div class="time-slot">6:00 PM</div>
+          </div>
+          <div class="booking-cta-wrap">
+            <button class="btn-primary" style="width:100%" onclick="openModal('book')">Reserve Apr 12 · 10:30 AM</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MEMBER ACCOUNT ─────────────────────────────────────────── -->
+<section id="account">
+  <div class="container">
+    <div class="account-wrap">
+      <div class="reveal">
+        <div class="section-label">Member Portal</div>
+        <h2 class="section-title">Your Reset.<br>Your way.</h2>
+        <p class="section-sub" style="margin-bottom:28px;color:rgba(232,240,235,0.6)">Members get a personal dashboard to manage bookings, track sessions, refer friends, and view billing. Studio managers get a full operations view.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+          <button class="btn-outline" style="font-size:11px;padding:10px 20px" onclick="switchView('member')">Member View</button>
+          <button class="btn-outline" style="font-size:11px;padding:10px 20px" onclick="switchView('manager')">Manager View</button>
+        </div>
+        <p style="font-size:12px;color:var(--smoke)">Toggle between views to see how the portal adapts.</p>
+      </div>
+      <div class="account-ui reveal reveal-delay-2">
+        <!-- MEMBER VIEW -->
+        <div id="view-member" class="manager-view active">
+          <div class="account-sidebar">
+            <div class="account-sidebar-inner">
+              <div class="account-avatar">
+                <div class="avatar-circle">JR</div>
+                <div class="avatar-info">
+                  <span>Jamie R.</span>
+                  <small>Reset Membership</small>
+                </div>
+              </div>
+              <div class="account-nav-item active">📅 &nbsp;Upcoming</div>
+              <div class="account-nav-item">🕐 &nbsp;Session History</div>
+              <div class="account-nav-item">💳 &nbsp;Billing</div>
+              <div class="account-nav-item">👥 &nbsp;Refer a Friend</div>
+            </div>
+          </div>
+          <div class="account-main">
+            <div class="account-stat-row">
+              <div class="account-stat">
+                <div class="account-stat-val">18</div>
+                <div class="account-stat-label">Sessions This Year</div>
+              </div>
+              <div class="account-stat">
+                <div class="account-stat-val">3</div>
+                <div class="account-stat-label">This Month</div>
+              </div>
+              <div class="account-stat">
+                <div class="account-stat-val">2</div>
+                <div class="account-stat-label">Guest Passes Left</div>
+              </div>
+            </div>
+            <button class="btn-primary" style="font-size:10px;padding:8px 20px;margin-bottom:20px;width:100%" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">+ Book Next Session</button>
+            <div class="account-upcoming">
+              <div class="account-section-title">Upcoming Sessions</div>
+              <div class="booking-row">
+                <div class="booking-dot"></div>
+                <div class="booking-row-text">
+                  <strong>Saturday, April 12 · 10:30 AM</strong>
+                  <span>90 min session · Outdoor Deck</span>
+                </div>
+                <div class="booking-row-action">Cancel</div>
+              </div>
+              <div class="booking-row">
+                <div class="booking-dot" style="background:var(--gold)"></div>
+                <div class="booking-row-text">
+                  <strong>Wednesday, April 16 · 7:30 AM</strong>
+                  <span>90 min session · + 1 guest</span>
+                </div>
+                <div class="booking-row-action">Edit</div>
+              </div>
+            </div>
+            <div class="account-section-title">Quick Book</div>
+            <button class="btn-primary" style="font-size:11px;padding:10px 24px" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">+ Book New Session</button>
+          </div>
+        </div>
+
+        <!-- MANAGER VIEW -->
+        <div id="view-manager" class="manager-view">
+          <div class="account-sidebar">
+            <div class="account-sidebar-inner">
+              <div class="account-avatar">
+                <div class="avatar-circle" style="background:var(--gold);color:var(--charcoal)">MG</div>
+                <div class="avatar-info">
+                  <span>Manager</span>
+                  <small style="color:var(--gold)">Admin Access</small>
+                </div>
+              </div>
+              <div class="account-nav-item active">📊 &nbsp;Dashboard</div>
+              <div class="account-nav-item">👥 &nbsp;Members</div>
+              <div class="account-nav-item">📅 &nbsp;Schedule</div>
+              <div class="account-nav-item">💰 &nbsp;Revenue</div>
+              <div class="account-nav-item">⚙️ &nbsp;Settings</div>
+            </div>
+          </div>
+          <div class="account-main">
+            <div class="mgr-tabs">
+              <div class="mgr-tab active">Overview</div>
+              <div class="mgr-tab">Members</div>
+              <div class="mgr-tab">Today</div>
+            </div>
+            <div class="mgr-metric-row">
+              <div class="mgr-metric">
+                <div class="mgr-metric-val">142</div>
+                <div class="mgr-metric-label">Active Members</div>
+              </div>
+              <div class="mgr-metric">
+                <div class="mgr-metric-val">$18.4k <span style="font-size:11px;color:#7ec9a0">↑ 12%</span></div>
+                <div class="mgr-metric-label">MRR vs Last Month</div>
+              </div>
+              <div class="mgr-metric">
+                <div class="mgr-metric-val">87%</div>
+                <div class="mgr-metric-label">Capacity Today</div>
+              </div>
+              <div class="mgr-metric">
+                <div class="mgr-metric-val">11</div>
+                <div class="mgr-metric-label">New This Week</div>
+              </div>
+            </div>
+            <div class="account-section-title">Recent Members</div>
+            <div id="mgr-panel-overview">
+            <table class="mgr-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Plan</th>
+                  <th>Sessions</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Alex M.</td>
+                  <td>Reset</td>
+                  <td>6</td>
+                  <td><span class="mgr-badge badge-active">Active</span></td>
+                  <td style="color:var(--smoke);font-size:11px;cursor:pointer" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--smoke)'">Email</td>
+                </tr>
+                <tr>
+                  <td>Sara T.</td>
+                  <td>Ritual</td>
+                  <td>12</td>
+                  <td><span class="mgr-badge badge-active">Active</span></td>
+                  <td style="color:var(--smoke);font-size:11px;cursor:pointer" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--smoke)'">Email</td>
+                </tr>
+                <tr>
+                  <td>Chris D.</td>
+                  <td>Refresh</td>
+                  <td>2</td>
+                  <td><span class="mgr-badge badge-trial">Trial</span></td>
+                  <td style="color:var(--smoke);font-size:11px;cursor:pointer" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--smoke)'">Upgrade</td>
+                </tr>
+                <tr>
+                  <td>Morgan L.</td>
+                  <td>Reset</td>
+                  <td>0</td>
+                  <td><span class="mgr-badge badge-lapsed">Lapsed</span></td>
+                  <td style="color:var(--gold);font-size:11px;cursor:pointer;font-weight:500">Reactivate</td>
+                </tr>
+              </tbody>
+            </table>
+            <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+              <span style="font-size:10px;color:var(--smoke)">Showing 4 of 142 members</span>
+              <span style="font-size:10px;color:var(--gold);cursor:pointer">Export CSV ↓</span>
+            </div>
+            </div>
+            <div id="mgr-panel-today" style="display:none">
+              <div class="account-section-title" style="margin-bottom:12px">Today's Schedule — April 4</div>
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <div style="display:flex;align-items:center;gap:10px;padding:8px 10px;background:rgba(74,124,89,0.1);border-radius:4px;font-size:12px">
+                  <span style="color:var(--sage);width:52px;flex-shrink:0;font-family:var(--font-head)">6:00 AM</span>
+                  <span style="color:var(--mist)">Jamie R., Alex M., Sara T.</span>
+                  <span style="margin-left:auto;color:var(--smoke)">3/8</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;padding:8px 10px;background:rgba(74,124,89,0.1);border-radius:4px;font-size:12px">
+                  <span style="color:var(--sage);width:52px;flex-shrink:0;font-family:var(--font-head)">7:30 AM</span>
+                  <span style="color:var(--mist)">Chris D., Morgan K., +4 more</span>
+                  <span style="margin-left:auto;color:var(--gold)">6/8</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;padding:8px 10px;background:rgba(255,100,100,0.06);border-radius:4px;font-size:12px">
+                  <span style="color:var(--sage);width:52px;flex-shrink:0;font-family:var(--font-head)">9:00 AM</span>
+                  <span style="color:var(--mist)">Full — 8 members</span>
+                  <span style="margin-left:auto;color:#ff9090">8/8</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;padding:8px 10px;background:rgba(74,124,89,0.1);border-radius:4px;font-size:12px">
+                  <span style="color:var(--sage);width:52px;flex-shrink:0;font-family:var(--font-head)">10:30 AM</span>
+                  <span style="color:var(--mist)">4 members + 2 drop-ins</span>
+                  <span style="margin-left:auto;color:var(--smoke)">6/8</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;padding:8px 10px;background:rgba(74,124,89,0.05);border-radius:4px;font-size:12px">
+                  <span style="color:var(--smoke);width:52px;flex-shrink:0;font-family:var(--font-head)">12:00 PM</span>
+                  <span style="color:var(--smoke)">2 booked — 6 open</span>
+                  <span style="margin-left:auto;color:var(--smoke)">2/8</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── GALLERY ─────────────────────────────────────────────────── -->
+<section id="gallery" class="reveal">
+  <div class="gallery-grid">
+    <div class="gal-item">
+      <div style="width:100%;height:100%;background:url('https://images.unsplash.com/photo-1545558014-8692077e9b5c?w=900&auto=format&fit=crop&q=80') center/cover no-repeat;transition:transform 0.6s ease"></div>
+    </div>
+    <div class="gal-item">
+      <div style="width:100%;height:100%;background:url('https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=600&auto=format&fit=crop&q=80') center/cover no-repeat;transition:transform 0.6s ease"></div>
+    </div>
+    <div class="gal-item">
+      <div style="width:100%;height:100%;background:url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=600&auto=format&fit=crop&q=80') center/cover no-repeat;transition:transform 0.6s ease"></div>
+    </div>
+    <div class="gal-item">
+      <div style="width:100%;height:100%;background:url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&auto=format&fit=crop&q=80') center/cover no-repeat;transition:transform 0.6s ease"></div>
+    </div>
+    <div class="gal-item">
+      <div style="width:100%;height:100%;background:url('https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=600&auto=format&fit=crop&q=80') center/cover no-repeat;transition:transform 0.6s ease"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── REFERRAL STRIP ────────────────────────────────────────── -->
+<div style="background:var(--forest-dark);border-top:1px solid rgba(74,124,89,0.2);border-bottom:1px solid rgba(74,124,89,0.2);padding:36px 24px;text-align:center">
+  <div style="max-width:var(--max-w);margin:0 auto;display:flex;align-items:center;justify-content:center;gap:40px;flex-wrap:wrap">
+    <div>
+      <div style="font-family:var(--font-head);font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:6px">Member Referral</div>
+      <div style="font-family:var(--font-head);font-size:20px;font-weight:300;color:var(--white)">Give a free session. Get a free session.</div>
+    </div>
+    <button class="btn-primary" onclick="openModal('signup')" style="white-space:nowrap">Share Your Code</button>
+  </div>
+</div>
+
+<!-- ─── TESTIMONIALS ──────────────────────────────────────────── -->
+<section id="testimonials">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">What People Say</div>
+      <h2 class="section-title">The feeling speaks<br>for itself.</h2>
+    </div>
+    <div style="margin-top:20px;margin-bottom:40px;text-align:right;font-size:12px;color:var(--smoke)">
+      Member? <a href="#account" style="color:var(--gold);cursor:pointer">Share your experience →</a>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal reveal-delay-1">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">"</div>
+        <p class="testi-text">I've done cold plunge before but never with a wood-fired sauna outdoors. The combination is something else entirely. Left feeling like I slept for 12 hours.</p>
+        <div class="testi-author">— Founding Member, Charleston</div>
+      </div>
+      <div class="testi-card reveal reveal-delay-2">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">"</div>
+        <p class="testi-text">I was skeptical about the cold plunge but the Reset team walked me through the whole protocol. Now I'm there three times a week. It's the best thing I do for my body.</p>
+        <div class="testi-author">— Reset Member, West Ashley</div>
+      </div>
+      <div class="testi-card reveal reveal-delay-3">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">"</div>
+        <p class="testi-text">The outdoor setting makes all the difference. You're not in a basement spa — you're outside under the Charleston sky in between rounds. It feels wild and civilized at the same time.</p>
+        <div class="testi-author">— Ritual Member, Daniel Island</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── LOCATION ──────────────────────────────────────────────── -->
+<section id="location">
+  <div class="container">
+    <div class="location-split">
+      <div class="map-placeholder reveal">
+        <span>📍</span>
+        <p>Charleston, SC</p>
+        <p style="font-size:11px;margin-top:4px;color:rgba(107,123,114,0.6)">Map loads after launch</p>
+      </div>
+      <div class="location-info reveal reveal-delay-2">
+        <div class="section-label">Find Us</div>
+        <h2 class="section-title">Come in.<br>Reset.</h2>
+        <div style="margin-top:32px">
+          <div class="location-detail">
+            <div class="location-detail-icon">📍</div>
+            <div>
+              <h4>Location</h4>
+              <p>Charleston, South Carolina<br>Exact address revealed to members upon booking</p>
+            </div>
+          </div>
+          <div class="location-detail">
+            <div class="location-detail-icon">🕐</div>
+            <div>
+              <h4>Hours</h4>
+              <p>Monday – Friday: 6 AM – 9 PM<br>Saturday & Sunday: 7 AM – 8 PM</p>
+            </div>
+          </div>
+          <div class="location-detail">
+            <div class="location-detail-icon">📞</div>
+            <div>
+              <h4>Get in Touch</h4>
+              <p>hello@resetcharleston.com<br>@resetcharleston on Instagram</p>
+            </div>
+          </div>
+          <div class="location-detail">
+            <div class="location-detail-icon">🚗</div>
+            <div>
+              <h4>Parking</h4>
+              <p>Free parking on site. Bike racks available. 5 min from downtown Charleston.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FAQ ───────────────────────────────────────────────────── -->
+<section id="faq" style="background:var(--charcoal)">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:60px">
+      <div class="section-label" style="display:block">First Time?</div>
+      <h2 class="section-title">Everything you need to know.</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;background:rgba(255,255,255,0.05)" class="reveal">
+      <div style="background:var(--charcoal);padding:36px 40px;border-bottom:1px solid rgba(255,255,255,0.05)">
+        <h4 style="font-family:var(--font-head);font-size:15px;font-weight:400;color:var(--mist);margin-bottom:10px">What do I wear?</h4>
+        <p style="font-size:13px;font-weight:300;color:var(--smoke);line-height:1.7">A swimsuit. That's it. We provide towels, robes, and sandals. No need to bring anything — just show up.</p>
+      </div>
+      <div style="background:var(--charcoal);padding:36px 40px;border-bottom:1px solid rgba(255,255,255,0.05)">
+        <h4 style="font-family:var(--font-head);font-size:15px;font-weight:400;color:var(--mist);margin-bottom:10px">Is it safe for beginners?</h4>
+        <p style="font-size:13px;font-weight:300;color:var(--smoke);line-height:1.7">Absolutely. Our Outdoor Wellness Hosts guide every first-timer through the protocol. You control your time in the sauna and plunge. There's no pressure to push limits on day one.</p>
+      </div>
+      <div style="background:var(--charcoal);padding:36px 40px;border-bottom:1px solid rgba(255,255,255,0.05)">
+        <h4 style="font-family:var(--font-head);font-size:15px;font-weight:400;color:var(--mist);margin-bottom:10px">How cold is the plunge?</h4>
+        <p style="font-size:13px;font-weight:300;color:var(--smoke);line-height:1.7">Our BlueCube and Cold Tube plunges are set between 38–50°F depending on season and member preference. Cold enough to matter. Warm enough to get in.</p>
+      </div>
+      <div style="background:var(--charcoal);padding:36px 40px;border-bottom:1px solid rgba(255,255,255,0.05)">
+        <h4 style="font-family:var(--font-head);font-size:15px;font-weight:400;color:var(--mist);margin-bottom:10px">What if I can't handle the cold?</h4>
+        <p style="font-size:13px;font-weight:300;color:var(--smoke);line-height:1.7">That's normal and exactly why we're here. Most people are surprised by what they can do. Our hosts teach simple breathing techniques that make the cold manageable — even enjoyable.</p>
+      </div>
+      <div style="background:var(--charcoal);padding:36px 40px">
+        <h4 style="font-family:var(--font-head);font-size:15px;font-weight:400;color:var(--mist);margin-bottom:10px">How long is a session?</h4>
+        <p style="font-size:13px;font-weight:300;color:var(--smoke);line-height:1.7">Sessions are 90 minutes. We recommend three rounds of sauna-to-cold, each about 20 minutes, with rest time in between. You can do more or fewer rounds — it's your session.</p>
+      </div>
+      <div style="background:var(--charcoal);padding:36px 40px">
+        <h4 style="font-family:var(--font-head);font-size:15px;font-weight:400;color:var(--mist);margin-bottom:10px">Do I need a membership?</h4>
+        <p style="font-size:13px;font-weight:300;color:var(--smoke);line-height:1.7">Not at all. Drop in for $35 any time space is available. Members get priority booking and better pricing — but the experience is identical regardless of how you come in.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA BANNER ─────────────────────────────────────────────── -->
+<section id="cta-banner">
+  <div class="container" style="text-align:center">
+    <div class="reveal">
+      <div class="section-label" style="justify-content:center;display:block">Founding Members</div>
+      <h2>Your first session<br>is on us.</h2>
+      <p>Join Reset as a founding member before we open and lock in pre-launch pricing — forever. Limited spots available.</p>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+        <button class="btn-primary" onclick="openModal('signup')">Claim Founding Membership</button>
+        <button class="btn-outline" onclick="openModal('book')">Book a Drop-In</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h3>Re<span>set</span></h3>
+        <p>An outdoor contrast therapy sanctuary in Charleston, SC. Relax. Reset. Recover.</p>
+        <div class="footer-social">
+          <div class="social-btn">𝕏</div>
+          <div class="social-btn">IG</div>
+          <div class="social-btn">FB</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Experience</h4>
+        <ul>
+          <li><a href="#experience">The Sauna</a></li>
+          <li><a href="#experience">Cold Plunge</a></li>
+          <li><a href="#experience">The Protocol</a></li>
+          <li><a href="#outdoor">The Space</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Membership</h4>
+        <ul>
+          <li><a href="#membership">Drop-In</a></li>
+          <li><a href="#membership">Refresh — $89/mo</a></li>
+          <li><a href="#membership">Reset — $145/mo</a></li>
+          <li><a href="#membership">Ritual — $220/mo</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Visit</h4>
+        <ul>
+          <li><a href="#location">Hours</a></li>
+          <li><a href="#location">Find Us</a></li>
+          <li><a href="mailto:hello@resetcharleston.com">Contact</a></li>
+          <li><a href="#">Gift Cards</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Reset Charleston. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Waiver</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── MODAL ──────────────────────────────────────────────────── -->
+<div class="modal-overlay" id="modal" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <div class="modal-close" onclick="closeModal()">✕</div>
+    <div id="modal-signup" style="display:none">
+      <h3>Join Reset</h3>
+      <p>Create your account and choose your membership to get started.</p>
+      <div class="modal-tabs">
+        <div class="modal-tab active" onclick="switchTab('signin')">Sign In</div>
+        <div class="modal-tab" onclick="switchTab('join')">Create Account</div>
+      </div>
+      <div id="tab-signin">
+        <div class="form-field"><label>Email</label><input type="email" placeholder="you@email.com" /></div>
+        <div class="form-field"><label>Password</label><input type="password" placeholder="••••••••" /></div>
+        <button class="form-submit">Sign In</button>
+        <p class="form-alt">Don't have an account? <a onclick="switchTab('join')">Create one</a></p>
+      </div>
+      <div id="tab-join" style="display:none">
+        <div class="form-field"><label>Full Name</label><input type="text" placeholder="Your name" /></div>
+        <div class="form-field"><label>Email</label><input type="email" placeholder="you@email.com" /></div>
+        <div class="form-field"><label>Membership Plan</label>
+          <select>
+            <option>Drop-In (No Commitment)</option>
+            <option>Refresh — $89/month</option>
+            <option selected>Reset — $145/month (Most Popular)</option>
+            <option>Ritual — $220/month</option>
+          </select>
+        </div>
+        <div class="form-field"><label>Password</label><input type="password" placeholder="Create a password" /></div>
+        <button class="form-submit">Create Account & Join</button>
+        <p class="form-alt">Already a member? <a onclick="switchTab('signin')">Sign in</a></p>
+      </div>
+    </div>
+    <div id="modal-book" style="display:none">
+      <h3>Book a Session</h3>
+      <p>Drop-in sessions are $35. Members book for free.</p>
+      <div class="form-field"><label>Date</label><input type="date" /></div>
+      <div class="form-field"><label>Time</label>
+        <select>
+          <option>6:00 AM</option><option>7:30 AM</option>
+          <option selected>10:30 AM</option><option>12:00 PM</option>
+          <option>3:00 PM</option><option>4:30 PM</option><option>6:00 PM</option>
+        </select>
+      </div>
+      <div class="form-field"><label>Guests (Optional)</label>
+        <select><option>Just me</option><option>+ 1 guest</option><option>+ 2 guests</option></select>
+      </div>
+      <div class="form-field"><label>Email</label><input type="email" placeholder="Confirmation sent here" /></div>
+      <button class="form-submit">Confirm Booking — $35</button>
+      <p class="form-alt">Already a member? <a onclick="openModal('signup')">Sign in</a> for free booking</p>
+    </div>
+  </div>
+</div>
+
+<!-- ─── SCRIPTS ────────────────────────────────────────────────── -->
+<script>
+  // Nav scroll effect
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Mobile menu
+  function toggleMobile() {
+    document.getElementById('mobile-menu').classList.toggle('open');
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Calendar interaction
+  document.querySelectorAll('.cal-day:not(.empty)').forEach(d => {
+    d.addEventListener('click', () => {
+      document.querySelectorAll('.cal-day').forEach(x => x.classList.remove('selected'));
+      d.classList.add('selected');
+    });
+  });
+
+  // Time slot interaction
+  document.querySelectorAll('.time-slot:not(.full)').forEach(s => {
+    s.addEventListener('click', () => {
+      document.querySelectorAll('.time-slot').forEach(x => x.classList.remove('selected'));
+      s.classList.add('selected');
+      const time = s.textContent.trim();
+      document.querySelector('.booking-cta-wrap .btn-primary').textContent = `Reserve Apr 12 · ${time}`;
+    });
+  });
+
+  // Modal
+  function openModal(type) {
+    document.getElementById('modal').classList.add('open');
+    document.getElementById('modal-signup').style.display = type === 'signup' ? 'block' : 'none';
+    document.getElementById('modal-book').style.display = type === 'book' ? 'block' : 'none';
+  }
+  function closeModal() {
+    document.getElementById('modal').classList.remove('open');
+  }
+  function closeModalOutside(e) {
+    if (e.target === document.getElementById('modal')) closeModal();
+  }
+
+  // Modal tabs
+  function switchTab(tab) {
+    document.querySelectorAll('.modal-tab').forEach((t, i) => t.classList.toggle('active', i === (tab === 'join' ? 1 : 0)));
+    document.getElementById('tab-signin').style.display = tab === 'signin' ? 'block' : 'none';
+    document.getElementById('tab-join').style.display  = tab === 'join'   ? 'block' : 'none';
+  }
+
+  // Member / Manager view toggle
+  function switchView(view) {
+    document.getElementById('view-member').classList.toggle('active', view === 'member');
+    document.getElementById('view-manager').classList.toggle('active', view === 'manager');
+  }
+
+  // Account nav items
+  document.querySelectorAll('.account-nav-item').forEach(item => {
+    item.addEventListener('click', () => {
+      item.closest('.account-sidebar-inner').querySelectorAll('.account-nav-item').forEach(x => x.classList.remove('active'));
+      item.classList.add('active');
+    });
+  });
+
+  // Manager tabs
+  document.querySelectorAll('.mgr-tab').forEach((tab, idx) => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.mgr-tab').forEach(x => x.classList.remove('active'));
+      tab.classList.add('active');
+      const overview = document.getElementById('mgr-panel-overview');
+      const today    = document.getElementById('mgr-panel-today');
+      if (!overview || !today) return;
+      if (idx === 2) { // "Today" tab
+        overview.style.display = 'none';
+        today.style.display = 'block';
+      } else {
+        overview.style.display = 'block';
+        today.style.display = 'none';
+      }
+    });
+  });
+
+  // Escape key closes modal
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  // ─── API INTEGRATION ─────────────────────────────────────────
+  const API = 'https://reset-charleston-backend-production.up.railway.app'; // Live Railway backend
+
+  // Token storage (in-memory only — no localStorage per security best practice)
+  let _auth = { accessToken: null, refreshToken: null, member: null };
+
+  function getToken() { return _auth.accessToken; }
+
+  async function apiCall(method, path, body, requiresAuth = false) {
+    const headers = { 'Content-Type': 'application/json' };
+    if (requiresAuth && _auth.accessToken) {
+      headers['Authorization'] = `Bearer ${_auth.accessToken}`;
+    }
+    const res = await fetch(`${API}${path}`, {
+      method,
+      headers,
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    // Auto-refresh on 401 TOKEN_EXPIRED
+    if (res.status === 401 && _auth.refreshToken) {
+      const refreshed = await fetch(`${API}/api/auth/refresh`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ refreshToken: _auth.refreshToken }),
+      });
+      if (refreshed.ok) {
+        const data = await refreshed.json();
+        _auth.accessToken = data.accessToken;
+        _auth.refreshToken = data.refreshToken;
+        headers['Authorization'] = `Bearer ${_auth.accessToken}`;
+        const retry = await fetch(`${API}${path}`, { method, headers, body: body ? JSON.stringify(body) : undefined });
+        return retry;
+      }
+    }
+    return res;
+  }
+
+  function showToast(msg, type = 'success') {
+    const toast = document.createElement('div');
+    toast.textContent = msg;
+    toast.style.cssText = `
+      position:fixed;bottom:32px;left:50%;transform:translateX(-50%);
+      background:${type === 'error' ? '#c0392b' : 'var(--forest)'};
+      color:#fff;padding:14px 28px;border-radius:35px;font-size:13px;
+      font-family:var(--font-head);letter-spacing:0.08em;z-index:9999;
+      box-shadow:0 8px 32px rgba(0,0,0,0.4);
+      animation:fadeUp 0.3s ease;
+    `;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 4000);
+  }
+
+  function setButtonLoading(btn, loading, text) {
+    btn.disabled = loading;
+    btn.textContent = loading ? 'Please wait...' : text;
+    btn.style.opacity = loading ? '0.7' : '1';
+  }
+
+  function updateNavForMember(member) {
+    const navCta = document.querySelector('.nav-cta');
+    if (member) {
+      navCta.textContent = member.full_name.split(' ')[0];
+      navCta.onclick = () => document.getElementById('account').scrollIntoView({ behavior: 'smooth' });
+      // Update account stats in the UI
+      document.querySelector('.avatar-circle').textContent =
+        member.full_name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
+      document.querySelector('.avatar-info span').textContent = member.full_name;
+      document.querySelector('.avatar-info small').textContent =
+        ({ reset: 'Reset Membership', ritual: 'Ritual Membership', refresh: 'Refresh Membership', drop_in: 'Drop-In' })[member.plan] || member.plan;
+    }
+  }
+
+  // ─── SIGN IN HANDLER ─────────────────────────────────────────
+  document.getElementById('tab-signin').querySelector('.form-submit').addEventListener('click', async function() {
+    const email = document.querySelector('#tab-signin input[type="email"]').value;
+    const password = document.querySelector('#tab-signin input[type="password"]').value;
+    if (!email || !password) return showToast('Please enter your email and password', 'error');
+    setButtonLoading(this, true, 'Sign In');
+    try {
+      const res = await apiCall('POST', '/api/auth/login', { email, password });
+      const data = await res.json();
+      if (!res.ok) {
+        showToast(data.error || 'Login failed', 'error');
+        return;
+      }
+      _auth = { accessToken: data.accessToken, refreshToken: data.refreshToken, member: data.member };
+      updateNavForMember(data.member);
+      closeModal();
+      showToast(`Welcome back, ${data.member.full_name.split(' ')[0]}!`);
+    } catch (err) {
+      showToast('Connection error — is the server running?', 'error');
+    } finally {
+      setButtonLoading(this, false, 'Sign In');
+    }
+  });
+
+  // ─── SIGN UP HANDLER ─────────────────────────────────────────
+  document.getElementById('tab-join').querySelector('.form-submit').addEventListener('click', async function() {
+    const name     = document.querySelector('#tab-join input[type="text"]').value;
+    const email    = document.querySelector('#tab-join input[type="email"]').value;
+    const plan     = document.querySelector('#tab-join select').value;
+    const password = document.querySelector('#tab-join input[type="password"]').value;
+
+    const planMap = {
+      'Drop-In (No Commitment)': 'drop_in',
+      'Refresh — $89/month': 'refresh',
+      'Reset — $145/month (Most Popular)': 'reset',
+      'Ritual — $220/month': 'ritual',
+    };
+    if (!name || !email || !password) return showToast('Please fill in all fields', 'error');
+    if (password.length < 8) return showToast('Password must be at least 8 characters', 'error');
+
+    setButtonLoading(this, true, 'Create Account & Join');
+    try {
+      const res = await apiCall('POST', '/api/auth/signup', {
+        full_name: name,
+        email,
+        password,
+        plan: planMap[plan] || 'reset',
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showToast(data.error || (data.errors?.[0]?.msg) || 'Signup failed', 'error');
+        return;
+      }
+      _auth = { accessToken: data.accessToken, refreshToken: data.refreshToken, member: data.member };
+      updateNavForMember(data.member);
+      closeModal();
+      showToast(`Welcome to Reset, ${data.member.full_name.split(' ')[0]}! Check your email.`);
+    } catch (err) {
+      showToast('Connection error — is the server running?', 'error');
+    } finally {
+      setButtonLoading(this, false, 'Create Account & Join');
+    }
+  });
+
+  // ─── BOOKING HANDLER ─────────────────────────────────────────
+  document.getElementById('modal-book').querySelector('.form-submit').addEventListener('click', async function() {
+    if (!_auth.member) {
+      showToast('Please sign in to book a session', 'error');
+      openModal('signup');
+      return;
+    }
+    const dateInput  = document.querySelector('#modal-book input[type="date"]').value;
+    const timeSelect = document.querySelector('#modal-book select').value;
+    const guestSel   = document.querySelectorAll('#modal-book select')[1].value;
+    const guestCount = guestSel === 'Just me' ? 0 : parseInt(guestSel.replace(/\D/g, '')) || 0;
+
+    if (!dateInput) return showToast('Please select a date', 'error');
+
+    setButtonLoading(this, true, `Confirm Booking — $35`);
+    try {
+      // Fetch available slots for that date
+      const slotsRes = await apiCall('GET', `/api/bookings/slots?from=${dateInput}&to=${dateInput}`, null, true);
+      const slotsData = await slotsRes.json();
+      // Find matching slot by time
+      const timeMap = {
+        '6:00 AM': '06:00', '7:30 AM': '07:30', '9:00 AM': '09:00',
+        '10:30 AM': '10:30', '12:00 PM': '12:00', '1:30 PM': '13:30',
+        '3:00 PM': '15:00', '4:30 PM': '16:30', '6:00 PM': '18:00',
+      };
+      const slotTime = timeMap[timeSelect] || '10:30';
+      const slot = (slotsData.slots || []).find(s => s.start_time.startsWith(slotTime));
+      if (!slot) return showToast('That slot is not available. Please choose another time.', 'error');
+      if (slot.is_full) return showToast('That session is full. Please choose another time.', 'error');
+
+      const bookRes = await apiCall('POST', '/api/bookings', {
+        slot_id: slot.id,
+        guest_count: guestCount,
+      }, true);
+      const bookData = await bookRes.json();
+      if (!bookRes.ok) {
+        if (bookData.code === 'WAIVER_REQUIRED') {
+          showToast('Please sign our liability waiver first — check your account page.', 'error');
+        } else {
+          showToast(bookData.error || 'Booking failed', 'error');
+        }
+        return;
+      }
+      closeModal();
+      showToast(`Booked! Confirmation sent to ${_auth.member.email}`);
+    } catch (err) {
+      showToast('Connection error — is the server running?', 'error');
+    } finally {
+      setButtonLoading(this, false, `Confirm Booking — $35`);
+    }
+  });
+
+  // ─── MANAGER: LOAD LIVE DASHBOARD ────────────────────────────
+  async function loadManagerDashboard() {
+    if (!_auth.member || !['manager', 'admin'].includes(_auth.member.role)) return;
+    try {
+      const [kpiRes, todayRes] = await Promise.all([
+        apiCall('GET', '/api/dashboard', null, true),
+        apiCall('GET', '/api/dashboard/today', null, true),
+      ]);
+      if (kpiRes.ok) {
+        const { kpis } = await kpiRes.json();
+        const metrics = document.querySelectorAll('.mgr-metric-val');
+        if (metrics[0]) metrics[0].textContent = kpis.active_members;
+        if (metrics[1]) metrics[1].innerHTML = `$${(kpis.mrr/1000).toFixed(1)}k <span style="font-size:11px;color:#7ec9a0">↑ ${kpis.member_growth_pct}%</span>`;
+        if (metrics[2]) metrics[2].textContent = `${kpis.capacity_fill_pct}%`;
+        if (metrics[3]) metrics[3].textContent = kpis.new_this_month;
+      }
+    } catch (err) {
+      console.warn('Could not load live dashboard — server may not be running');
+    }
+  }
+
+  // Attempt to load manager dashboard if manager view is visible
+  document.querySelector('[onclick="switchView(\'manager\')"]').addEventListener('click', loadManagerDashboard);
+
+  // ─── MEMBER: LOAD UPCOMING BOOKINGS ──────────────────────────
+  async function loadMemberBookings() {
+    if (!_auth.member) return;
+    try {
+      const res = await apiCall('GET', '/api/bookings/mine?upcoming=true', null, true);
+      if (!res.ok) return;
+      const { bookings } = await res.json();
+      const container = document.querySelector('.account-upcoming');
+      if (!container || !bookings.length) return;
+      // Insert live bookings after the section title
+      const title = container.querySelector('.account-section-title');
+      // Remove placeholder rows
+      container.querySelectorAll('.booking-row').forEach(r => r.remove());
+      bookings.slice(0, 3).forEach(b => {
+        const slot = b.session_slots;
+        const dateStr = slot ? new Date(slot.slot_date + 'T00:00:00').toLocaleDateString('en-US', {
+          weekday: 'long', month: 'long', day: 'numeric',
+        }) : 'Session';
+        const time = slot?.start_time ? slot.start_time.slice(0, 5) : '';
+        const row = document.createElement('div');
+        row.className = 'booking-row';
+        row.innerHTML = `
+          <div class="booking-dot"></div>
+          <div class="booking-row-text">
+            <strong>${dateStr} · ${time}</strong>
+            <span>90 min session${b.guest_count > 0 ? ` · +${b.guest_count} guest` : ''}</span>
+          </div>
+          <div class="booking-row-action" data-id="${b.id}">Cancel</div>
+        `;
+        row.querySelector('.booking-row-action').addEventListener('click', async function() {
+          if (!confirm('Cancel this session?')) return;
+          const delRes = await apiCall('DELETE', `/api/bookings/${b.id}`, null, true);
+          if (delRes.ok) { showToast('Session cancelled'); loadMemberBookings(); }
+          else { const d = await delRes.json(); showToast(d.error || 'Could not cancel', 'error'); }
+        });
+        container.appendChild(row);
+      });
+    } catch (err) {
+      console.warn('Could not load bookings:', err);
+    }
+  }
+
+  document.querySelector('[onclick="switchView(\'member\')"]').addEventListener('click', () => {
+    if (_auth.member) loadMemberBookings();
+  });
+</script>
+</body>
+</html>
